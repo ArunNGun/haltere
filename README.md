@@ -217,21 +217,11 @@ is on the roadmap.
 
 ## What is not built yet
 
-- Browser smoke test of the SQLite path
-- Wiring the Session screen to the store (renders in local state; nothing persists yet)
-- Plan / Progress / Library / Ledger / Uncertainty screens
+- Browser smoke test of the SQLite path — written against the documented API but not yet verified in Chrome and Safari; `MemoryStore` is the automatic fallback
+- IndexedDB fallback for Safari private browsing (OPFS is unavailable in private windows)
 - Import from Strong, Hevy, FitNotes, Fitbod — this is the growth channel, coming early
 - Exercise media (the hardest constraint; killed an 8,411-star predecessor)
-- IndexedDB fallback for Safari private browsing
-
----
-
-## Documentation
-
-- `CLAUDE.md` — working notes. Decisions that are expensive to rediscover. Read before modifying.
-- `docs/Haltere - Foundational Design Document.pdf` — 86 pages. Evidence review, market analysis,
-  full engine spec, product design, technical architecture. Section references in `CLAUDE.md` point into it.
-- `docs/DESIGN.md` — brand and design tokens.
+- Progress, Library, Ledger, and Uncertainty screens
 
 ---
 
