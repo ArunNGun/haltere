@@ -1,0 +1,6 @@
+{
+  "buildCommand": "npm run build:packages && npm run build --workspace @haltere/web",
+  "outputDirectory": "apps/web/out",
+  "installCommand": "npm install",
+  "framework": null
+}

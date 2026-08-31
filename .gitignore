@@ -20,9 +20,10 @@ coverage/
 .scratch/
 tmp/
 
-# Docs and AI notes — pushed separately later
+# Docs
 CLAUDE.md
 README.md
 docs/
 .claude/
 LICENSE
+.vercel
