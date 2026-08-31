@@ -42,9 +42,9 @@ describe('generateId', () => {
 
 describe('findDay', () => {
   it('finds an existing day', () => {
-    const day = findDay(DEFAULT_ROUTINES, 'ppl-push');
+    const day = findDay(DEFAULT_ROUTINES, 'aes-mon');
     expect(day).not.toBeNull();
-    expect(day?.name).toBe('Push');
+    expect(day?.name).toBe('Chest + Shoulders A');
   });
 
   it('returns null for unknown dayId', () => {
@@ -54,8 +54,8 @@ describe('findDay', () => {
 
 describe('findRoutineByDayId', () => {
   it('finds the containing routine', () => {
-    const routine = findRoutineByDayId(DEFAULT_ROUTINES, 'ppl-push');
-    expect(routine?.id).toBe('ppl');
+    const routine = findRoutineByDayId(DEFAULT_ROUTINES, 'aes-mon');
+    expect(routine?.id).toBe('aesthetic-6day');
   });
 
   it('returns null for unknown dayId', () => {
@@ -66,8 +66,8 @@ describe('findRoutineByDayId', () => {
 // ── DEFAULT_ROUTINES structure ────────────────────────────────────────────
 
 describe('DEFAULT_ROUTINES', () => {
-  it('has at least 2 routines', () => {
-    expect(DEFAULT_ROUTINES.length).toBeGreaterThanOrEqual(2);
+  it('has at least 1 routine', () => {
+    expect(DEFAULT_ROUTINES.length).toBeGreaterThanOrEqual(1);
   });
 
   it('every routine has at least 1 day', () => {
@@ -84,9 +84,9 @@ describe('DEFAULT_ROUTINES', () => {
     }
   });
 
-  it('PPL has exactly 3 days', () => {
-    const ppl = DEFAULT_ROUTINES.find((r) => r.id === 'ppl');
-    expect(ppl?.days.length).toBe(3);
+  it('6-Day Aesthetic has exactly 6 days', () => {
+    const routine = DEFAULT_ROUTINES.find((r) => r.id === 'aesthetic-6day');
+    expect(routine?.days.length).toBe(6);
   });
 });
 
