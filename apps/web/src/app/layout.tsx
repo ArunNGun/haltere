@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { BottomNav } from '@/components/BottomNav';
-import { ThemePicker } from '@/components/ThemePicker';
-import { UpdatePrompt } from '@/components/UpdatePrompt';
+import { AppShell } from '@/components/AppShell';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -36,10 +35,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="visually-hidden">
           Skip to main content
         </a>
-        <ThemePicker />
+        <AppShell />
         {children}
         <BottomNav />
-        <UpdatePrompt />
       </body>
     </html>
   );

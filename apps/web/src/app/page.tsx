@@ -13,6 +13,7 @@ import { openStore } from '@/db/sqliteStore';
 import type { StoredSession } from '@/db/store';
 import { formatMinutes, formatPP } from '@/lib/format';
 import styles from './page.module.css';
+import { HaltereLogo } from '@/components/HaltereLogo';
 
 const ALTERNATIVES = [
   { sessionsPerWeek: 3, minutesPerSession: 45 },
@@ -356,7 +357,10 @@ export default function TodayPage() {
   return (
     <main id="main" className={styles.page}>
       <header className={styles.head}>
-        <p className={styles.dateLabel}>{todayName}</p>
+        <div className={styles.headBrand}>
+          <HaltereLogo size={32} />
+          <p className={styles.dateLabel}>{todayName}</p>
+        </div>
         <h1 className={styles.title}>Haltere</h1>
       </header>
 

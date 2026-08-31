@@ -56,6 +56,8 @@ const TABS = [
 export function BottomNav() {
   const pathname = usePathname();
 
+  if (pathname === '/landing') return null;
+
   return (
     <nav className={styles.nav} aria-label="Main navigation">
       {TABS.map((tab) => {

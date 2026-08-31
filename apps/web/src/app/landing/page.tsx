@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { HaltereLogo } from '@/components/HaltereLogo';
 import styles from './landing.module.css';
 
 export const metadata: Metadata = {
@@ -67,37 +68,13 @@ const STATS = [
   { n: '∞', label: 'free, open-source, forever' },
 ];
 
-function Logo({ size = 40 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 40 40"
-      fill="none"
-      aria-label="Haltere"
-      style={{ width: size, height: size, flexShrink: 0 }}
-    >
-      {/* Barbell bar */}
-      <rect x="4" y="18.5" width="32" height="3" rx="1.5" fill="currentColor" opacity="0.15" />
-      {/* Left plate stack */}
-      <rect x="4" y="13" width="6" height="14" rx="2" fill="var(--accent)" />
-      {/* Right plate stack */}
-      <rect x="30" y="13" width="6" height="14" rx="2" fill="var(--accent)" />
-      {/* Center collar left */}
-      <rect x="10" y="16" width="4" height="8" rx="1" fill="var(--accent-active)" />
-      {/* Center collar right */}
-      <rect x="26" y="16" width="4" height="8" rx="1" fill="var(--accent-active)" />
-    </svg>
-  );
-}
-
 export default function LandingPage() {
   return (
     <main className={styles.root}>
       {/* Nav */}
       <nav className={styles.nav}>
         <span className={styles.navBrand}>
-          <Logo size={30} />
+          <HaltereLogo size={30} />
           <span className={styles.navName}>Haltere</span>
         </span>
         <span className={styles.navActions}>
@@ -253,7 +230,7 @@ export default function LandingPage() {
       {/* CTA close */}
       <section className={styles.close}>
         <div className={styles.closeCard}>
-          <Logo size={52} />
+          <HaltereLogo size={52} />
           <h2 className={styles.closeHeading}>
             Nothing to sign up for.
             <br />
@@ -282,7 +259,7 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className={styles.footer}>
         <span className={styles.footerBrand}>
-          <Logo size={24} />
+          <HaltereLogo size={24} />
           Haltere, built by <strong>Arun</strong>
         </span>
         <span className={styles.footerLinks}>

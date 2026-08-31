@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-label="Haltere">
+  <!-- Background -->
+  <rect width="40" height="40" rx="10" fill="#cc785c"/>
+  <!-- Barbell bar -->
+  <rect x="4" y="18.5" width="32" height="3" rx="1.5" fill="white" opacity="0.25"/>
+  <!-- Left plate -->
+  <rect x="4" y="13" width="6" height="14" rx="2" fill="white"/>
+  <!-- Right plate -->
+  <rect x="30" y="13" width="6" height="14" rx="2" fill="white"/>
+  <!-- Left collar -->
+  <rect x="10" y="16" width="4" height="8" rx="1" fill="white" opacity="0.7"/>
+  <!-- Right collar -->
+  <rect x="26" y="16" width="4" height="8" rx="1" fill="white" opacity="0.7"/>
+</svg>
