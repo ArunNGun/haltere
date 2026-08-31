@@ -1,0 +1,142 @@
+.root {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 16px;
+  z-index: 200;
+}
+
+/* ── Trigger orb ── */
+.trigger {
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  min-width: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 36% 32%, var(--s-hi, #e8a47a) 0%, transparent 52%),
+    var(--s-color, #cc785c);
+  box-shadow:
+    inset -3px -3px 6px rgba(0, 0, 0, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.22);
+  transition: transform 80ms ease, box-shadow 120ms ease;
+  touch-action: manipulation;
+}
+
+.trigger:hover {
+  transform: scale(1.1);
+  box-shadow:
+    inset -3px -3px 6px rgba(0, 0, 0, 0.25),
+    0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.trigger:active {
+  transform: scale(0.92);
+}
+
+/* ── Popup panel ── */
+.popup {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--hairline, rgba(0, 0, 0, 0.1));
+  border-radius: 16px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.14),
+    0 2px 8px rgba(0, 0, 0, 0.07);
+  animation: popIn 130ms cubic-bezier(0.2, 0, 0.1, 1);
+  transform-origin: top right;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Individual sphere ── */
+.sphere {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* The actual circle part */
+.sphere::before {
+  content: '';
+  display: block;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background:
+    radial-gradient(circle at 36% 32%, var(--s-hi, #e8a47a) 0%, transparent 52%),
+    var(--s-color, #cc785c);
+  box-shadow:
+    inset -4px -4px 8px rgba(0, 0, 0, 0.22),
+    0 2px 8px rgba(0, 0, 0, 0.14);
+  transition: transform 80ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.sphere:hover::before {
+  transform: scale(1.08);
+  box-shadow:
+    inset -4px -4px 8px rgba(0, 0, 0, 0.22),
+    0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.sphere:active::before {
+  transform: scale(0.94);
+}
+
+/* Selected ring */
+.sphereActive::before {
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset -4px -4px 8px rgba(0, 0, 0, 0.22),
+    0 0 0 2.5px var(--s-color, #cc785c),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Checkmark sits centered on the sphere circle */
+.check {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+}
+
+.themeName {
+  font-size: 10px;
+  font-weight: 550;
+  color: var(--muted, #888);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  pointer-events: none;
+}

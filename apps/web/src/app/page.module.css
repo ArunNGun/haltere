@@ -1,0 +1,529 @@
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--s4) var(--s4) var(--s6);
+}
+
+.head {
+  margin-bottom: var(--s4);
+}
+
+.dateLabel {
+  margin: 0 0 2px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ── Hero card: today's workout ─────────────────────────── */
+
+.heroCard {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: var(--s4);
+  margin-bottom: var(--s4);
+}
+
+.heroMeta {
+  display: flex;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+}
+
+.routineTag,
+.dayTag {
+  font-size: var(--text-xs);
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px var(--s2);
+  border-radius: var(--radius-pill);
+}
+
+.routineTag {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.dayTag {
+  color: var(--muted);
+  background: var(--surface-soft);
+}
+
+.heroTitle {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: 0 0 var(--s1);
+}
+
+.heroSummary {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin: 0 0 var(--s4);
+}
+
+/* ── Exercise list in hero card ─────────────────────────── */
+
+.exerciseList {
+  list-style: none;
+  margin: 0 0 var(--s4);
+  padding: 0;
+}
+
+.exerciseRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--hairline-soft);
+  min-height: 40px;
+}
+
+.exerciseRow:last-child {
+  border-bottom: 0;
+}
+
+.exSets {
+  flex: 0 0 72px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.exName {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-base);
+  color: var(--body-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exLast {
+  flex: 0 0 auto;
+  font-size: var(--text-sm);
+  color: var(--muted-soft);
+}
+
+/* ── Primary CTA ─────────────────────────────────────── */
+
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-primary);
+  font-size: var(--text-md);
+  font-weight: 650;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: background-color 120ms ease, transform 90ms ease;
+}
+
+.primary:hover {
+  background: var(--accent-active);
+}
+
+.primary:active {
+  transform: translateY(1px);
+}
+
+/* ── Budget comparison card ─────────────────────────── */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: var(--s4);
+  margin-bottom: var(--s4);
+}
+
+.cardTitle {
+  font-size: var(--text-md);
+  font-weight: 650;
+  margin: 0 0 var(--s1);
+}
+
+.cardDesc {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin: 0 0 var(--s4);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+}
+
+.chip {
+  min-height: var(--touch);
+  padding-inline: var(--s4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--body);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  margin: 0 calc(var(--s4) * -1);
+  padding: 0 var(--s4);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--s2) var(--s2);
+  text-align: right;
+  border-bottom: 1px solid var(--hairline-soft);
+  white-space: nowrap;
+}
+
+.table thead th {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-soft);
+}
+
+.table th[scope='row'] {
+  text-align: left;
+  font-weight: 600;
+}
+
+.highlighted th,
+.highlighted td {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.footnote {
+  margin: var(--s3) 0 0;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+/* ── Empty state (no active routine) ─────────────────── */
+
+.emptyRoutine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--s6) var(--s4);
+  gap: var(--s3);
+}
+
+.emptyIcon {
+  color: var(--muted);
+  opacity: 0.4;
+}
+
+.emptyTitle {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: 0;
+}
+
+.emptyDesc {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin: 0;
+  max-width: 24ch;
+}
+
+/* ── Routine days card (Today screen) ────────────────── */
+
+.routineDaysCard {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  margin-bottom: var(--s4);
+  overflow: hidden;
+}
+
+.routineDaysHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s4) var(--s4) var(--s3);
+}
+
+.routineDaysTitle {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: var(--s1) 0 0;
+}
+
+.weekProgress {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.weekProgressOf {
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.weekBar {
+  height: 4px;
+  background: var(--surface-soft);
+  margin: 0 var(--s4) var(--s2);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.weekBarFill {
+  height: 100%;
+  background: var(--success, #5db872);
+  border-radius: 9999px;
+  transition: width 400ms ease;
+  min-width: 4px;
+}
+
+.dayList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dayRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s3) var(--s4);
+  border-top: 1px solid var(--hairline-soft);
+  gap: var(--s3);
+  min-height: 60px;
+  transition: background-color 120ms ease;
+}
+
+.dayDone {
+  background: color-mix(in srgb, var(--success, #5db872) 6%, transparent);
+  border-left: 3px solid var(--success, #5db872);
+  padding-left: calc(var(--s4) - 3px);
+}
+
+.dayRowLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  flex: 1;
+  min-width: 0;
+}
+
+.dayCheck {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--success, #5db872);
+}
+
+.dayCheckDone {
+  border-color: var(--success, #5db872);
+  background: var(--success, #5db872);
+  color: white;
+}
+
+.dayMeta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dayName {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--body-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.daySummary {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.startLink {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  color: var(--on-accent);
+  background: var(--accent);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  transition: background-color 120ms ease;
+}
+
+.startLink:hover {
+  background: var(--accent-active);
+}
+
+.doneTag {
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  font-weight: 650;
+  color: var(--success, #5db872);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.editLink {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  opacity: 0.72;
+  transition: opacity 120ms ease, background-color 120ms ease;
+}
+
+.editLink:hover {
+  opacity: 1;
+  background: var(--surface);
+}
+
+/* ── Progress card ───────────────────────────────────── */
+
+.progressHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+}
+
+.streakBadge {
+  font-size: var(--text-xs);
+  font-weight: 650;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 2px var(--s2);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.progressBarWrap {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--surface-soft);
+  overflow: hidden;
+  margin-bottom: var(--s4);
+}
+
+.progressBarFill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--accent);
+  transition: width 400ms ease;
+  min-width: 4px;
+}
+
+.progressStats {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.statNum {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.statDivider {
+  width: 1px;
+  height: 2rem;
+  background: var(--hairline);
+  flex-shrink: 0;
+}
+
+.lastSession {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ── Footer link ─────────────────────────────────────── */
+
+.routineLink {
+  text-align: center;
+  margin: 0;
+}
+
+.textLink {
+  font-size: var(--text-sm);
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.textLink:hover {
+  text-decoration: underline;
+}

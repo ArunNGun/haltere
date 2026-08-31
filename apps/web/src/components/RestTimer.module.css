@@ -1,0 +1,78 @@
+/* --timer-height is used by the session page to push the End Workout bar up. Keep in sync. */
+:root { --timer-height: 52px; }
+
+.bar {
+  position: fixed;
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  height: var(--timer-height);
+  z-index: 110;
+  overflow: hidden;
+  /* Toast feel: slightly raised with a thin top border */
+  background: var(--surface-card, var(--canvas));
+  border-top: 1px solid var(--hairline);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+  overscroll-behavior: contain;
+}
+
+.fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: var(--accent);
+  opacity: 0.12;
+  transition: width 1s linear;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  height: 100%;
+}
+
+.time {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  min-width: 4ch;
+}
+
+.controls {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.controls button {
+  min-height: 36px;
+  min-width: 44px;
+  padding-inline: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted, var(--body));
+  border-radius: 6px;
+  transition: background-color 120ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.controls button:hover {
+  background: var(--surface-soft);
+}
+
+.controls button:active {
+  background: var(--surface-soft);
+  opacity: 0.8;
+}
+
+.skip {
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+}

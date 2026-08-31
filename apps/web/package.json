@@ -1,0 +1,33 @@
+{
+  "name": "@haltere/web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "typecheck": "tsc --noEmit",
+    "sync:sqlite": "node -e \"const fs=require('fs'),p=require('path');const src=p.join(p.dirname(require.resolve('@sqlite.org/sqlite-wasm/package.json')),'dist');const dst='public/sqlite';fs.mkdirSync(dst,{recursive:true});for(const f of fs.readdirSync(src)){if(/\\\\.(mjs|wasm)$/.test(f))fs.copyFileSync(p.join(src,f),p.join(dst,f));}console.log('copied sqlite wasm ->',dst)\"",
+    "prebuild": "npm run sync:sqlite",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@haltere/engine": "0.1.0",
+    "@haltere/exercise-db": "0.1.0",
+    "next": "16.3.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-muscle-highlighter": "^1.2.0"
+  },
+  "devDependencies": {
+    "@sqlite.org/sqlite-wasm": "3.53.0-build1",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "happy-dom": "^20.12.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  }
+}

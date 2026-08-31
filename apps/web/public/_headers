@@ -1,0 +1,19 @@
+# Cloudflare Pages headers.
+#
+# Static export drops Next.js `headers`, so this lives at the host level instead. See next.config.ts.
+
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/version.json
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Opaque cross-origin responses are padded to roughly 7 MB EACH against the origin quota, so a
+# thousand no-CORS animations would consume ~7 GB of phantom quota. Serve media same-origin, and
+# set crossorigin="anonymous" on the elements that fetch it.
+/media/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable

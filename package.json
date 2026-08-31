@@ -1,0 +1,26 @@
+{
+  "name": "haltere-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Haltere - an open-source, local-first training engine that allocates your effort instead of accumulating it.",
+  "license": "AGPL-3.0-or-later",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build --workspace @haltere/engine && npm run build --workspace @haltere/exercise-db && npm run build --workspace @haltere/web",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev": "npm run dev --workspace @haltere/web",
+    "clean": "rm -rf node_modules packages/*/node_modules packages/*/dist apps/*/node_modules apps/*/.next apps/*/out",
+    "build:packages": "npm run build --workspace @haltere/engine && npm run build --workspace @haltere/exercise-db"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  }
+}

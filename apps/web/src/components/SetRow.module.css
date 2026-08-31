@@ -1,0 +1,154 @@
+.row {
+  display: grid;
+  grid-template-columns: var(--touch) minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 0.7fr) var(--touch-primary) var(--touch);
+  align-items: center;
+  gap: var(--s1);
+  min-height: var(--touch-primary);
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.row[data-set-type='warmup'] {
+  opacity: 0.72;
+}
+
+.row.done .field {
+  opacity: 0.85;
+}
+
+.typeCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  min-width: var(--touch);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted);
+  border-radius: var(--radius-sm);
+}
+
+.typeCell:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.previous {
+  /* min-width:0 lets the text truncate instead of blowing out the grid. */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  padding-inline: var(--s1);
+}
+
+.muted {
+  color: var(--muted-soft);
+}
+
+/* "suggested" label shown in the previous column on first visit */
+.suggestionHint {
+  font-size: var(--text-xs);
+  color: var(--accent);
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.field {
+  min-width: 0;
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--s2);
+  font-size: var(--text-lg);
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+}
+
+.field::placeholder {
+  color: var(--muted-soft);
+}
+
+.field:focus-visible {
+  border-color: var(--accent);
+}
+
+/*
+ * RIR colour scale. Colour is never the only signal: the number is always present, which matters
+ * because roughly 8% of men have a colour-vision deficiency and this is a male-skewed product.
+ */
+.rir[data-rir='0'],
+.rir[data-rir='1'] {
+  border-color: var(--error);
+}
+.rir[data-rir='2'],
+.rir[data-rir='3'] {
+  border-color: var(--ok);
+}
+.rir[data-rir='4'],
+.rir[data-rir='5'] {
+  border-color: var(--warn);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-primary);
+  min-width: var(--touch-primary);
+  font-size: var(--text-md);
+  color: var(--muted);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  transition: background-color 120ms ease, color 120ms ease, transform 90ms ease;
+}
+
+.check:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.check:active {
+  transform: scale(0.96);
+}
+
+.check[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ✓ button pulse when suggestion is ready to auto-fill */
+.checkSuggested {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.checkSuggested:hover {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.delete {
+  min-height: var(--touch);
+  min-width: var(--touch);
+  color: var(--muted-soft);
+  font-size: var(--text-md);
+  border-radius: var(--radius-sm);
+}
+
+.delete:hover {
+  color: var(--error);
+  background: var(--surface-soft);
+}
+
+@media (max-width: 460px) {
+  .row {
+    grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.7fr) minmax(0, 0.6fr) 52px 40px;
+  }
+  .previous {
+    font-size: var(--text-xs);
+  }
+}

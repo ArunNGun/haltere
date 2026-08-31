@@ -1,0 +1,32 @@
+{
+  "name": "@haltere/exercise-db",
+  "version": "0.1.0",
+  "description": "Exercise schema and seed catalogue for Haltere. Per-asset licence fields are first-class.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@haltere/engine": "0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts"
+}

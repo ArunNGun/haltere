@@ -1,0 +1,456 @@
+.page {
+  padding: 0 0 calc(var(--nav-height) + 1.5rem) 0;
+  min-height: 100dvh;
+}
+
+.head {
+  padding: 2rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.headRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.headerBtns {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.editBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  color: var(--muted, #888);
+  border-radius: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.editBtn:hover {
+  background: var(--surface-soft);
+}
+
+.cancelBtn {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent, #cc785c);
+  padding: 0.5rem 0.75rem;
+  min-height: 44px;
+  border-radius: 8px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.cancelBtn:hover {
+  background: var(--surface-soft);
+}
+
+.selectHint {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.ioBtn {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0.5rem;
+  color: var(--muted, #888);
+  border-radius: 8px;
+  flex-shrink: 0;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.ioBtn:hover {
+  background: var(--surface-soft);
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 0.25rem;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.card {
+  border-bottom: 1px solid var(--border);
+}
+
+.cardHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink);
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  min-height: 48px;
+}
+
+.cardHeader:active {
+  background: var(--surface-hover, rgba(0,0,0,0.04));
+}
+
+.cardMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardTop {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.cardDate {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cardTime {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.cardLabel {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardStats {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chevron {
+  color: var(--ink-muted);
+  transition: transform 120ms ease;
+  flex-shrink: 0;
+  margin-left: 0.75rem;
+}
+
+.chevronUp {
+  transform: rotate(180deg);
+}
+
+.exerciseList {
+  padding: 0 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.exRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.exName {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.setList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.setChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: var(--surface-chip, rgba(0,0,0,0.06));
+  font-size: 0.78rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.rir {
+  color: var(--ink-muted);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  gap: 1rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.emptyIcon {
+  opacity: 0.35;
+}
+
+/* ── Multi-select state ────────────────────────────── */
+
+.cardSelectable {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.cardSelectable:hover,
+.cardSelectable:focus-visible {
+  background: var(--surface-hover, rgba(0,0,0,0.03));
+  outline: none;
+}
+
+.cardSelected {
+  background: color-mix(in srgb, var(--accent, #cc785c) 8%, transparent);
+  border-left: 3px solid var(--accent, #cc785c);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.selectRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  min-height: 48px;
+}
+
+.checkbox {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border, rgba(0,0,0,0.12));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: background-color 100ms, border-color 100ms;
+}
+
+.checkboxChecked {
+  border-color: var(--accent, #cc785c);
+  background: var(--accent, #cc785c);
+}
+
+/* ── Action bar ─────────────────────────────────── */
+
+.actionBar {
+  position: fixed;
+  bottom: calc(var(--nav-height, 60px) + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  background: var(--canvas);
+  border-top: 1px solid var(--border, rgba(0,0,0,0.1));
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  z-index: 120;
+}
+
+.actionBtn {
+  flex: 1;
+  max-width: 120px;
+  min-height: 40px;
+  font-size: 0.875rem;
+  font-weight: 650;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  transition: background-color 120ms;
+}
+
+.actionBtn:hover {
+  background: var(--surface);
+}
+
+.actionBtnDanger {
+  color: var(--error, #c64545);
+  background: color-mix(in srgb, var(--error, #c64545) 10%, transparent);
+}
+
+.actionBtnDanger:hover {
+  background: color-mix(in srgb, var(--error, #c64545) 18%, transparent);
+}
+
+.actionBtnConfirm {
+  color: white;
+  background: var(--error, #c64545);
+}
+
+.actionBtnConfirm:hover {
+  background: color-mix(in srgb, var(--error, #c64545) 85%, black);
+}
+
+/* ── Inline set editing ─────────────────────────── */
+
+.editSetsRow {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.15rem;
+}
+
+.editSetsBtn {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted, #888);
+  padding: 0.3rem 0.7rem;
+  min-height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--hairline, rgba(0,0,0,0.1));
+  background: transparent;
+  opacity: 0.65;
+  touch-action: manipulation;
+  transition: opacity 120ms ease;
+}
+
+.editSetsBtn:hover {
+  opacity: 1;
+  background: var(--surface-soft);
+}
+
+.exEditGrid {
+  display: grid;
+  grid-template-columns: 1fr 0.75fr 0.6fr;
+  gap: 4px 6px;
+  align-items: center;
+  margin-top: 0.1rem;
+}
+
+.editColLabel {
+  font-size: 0.68rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted, #888);
+  text-align: center;
+}
+
+.editField {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 0.4rem;
+  border: 1px solid var(--hairline, rgba(0,0,0,0.12));
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--canvas);
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  text-align: center;
+  touch-action: manipulation;
+  transition: border-color 100ms;
+}
+
+.editField:focus {
+  outline: none;
+  border-color: var(--accent, #cc785c);
+}
+
+.editActions {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  justify-content: flex-end;
+  border-top: 1px solid var(--hairline-soft, rgba(0,0,0,0.06));
+  margin-top: 0.35rem;
+}
+
+.cancelEditBtn {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  min-height: 36px;
+  padding: 0 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--hairline, rgba(0,0,0,0.1));
+  background: transparent;
+  touch-action: manipulation;
+  transition: background-color 120ms;
+}
+
+.cancelEditBtn:hover {
+  background: var(--surface-soft);
+}
+
+.cancelEditBtn:disabled,
+.saveEditBtn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.saveEditBtn {
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--on-accent, white);
+  background: var(--accent, #cc785c);
+  min-height: 36px;
+  padding: 0 1rem;
+  border-radius: 8px;
+  touch-action: manipulation;
+  transition: background-color 120ms;
+}
+
+.saveEditBtn:hover {
+  background: var(--accent-active, #a9583e);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .setChip {
+    background: rgba(255,255,255,0.08);
+  }
+  :root:not([data-theme="light"]) .cardHeader:active {
+    background: rgba(255,255,255,0.06);
+  }
+  :root:not([data-theme="light"]) .cardSelectable:hover {
+    background: rgba(255,255,255,0.04);
+  }
+}

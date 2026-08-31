@@ -1,0 +1,309 @@
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--s4) var(--s4) var(--s8);
+}
+
+.head {
+  margin-bottom: var(--s4);
+}
+
+.title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--s1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* ── Side toggle ─────────────────────────── */
+
+.sideToggle {
+  display: flex;
+  background: var(--surface-soft);
+  border-radius: var(--radius);
+  padding: 3px;
+  gap: 2px;
+  margin-bottom: var(--s4);
+  width: fit-content;
+}
+
+.sideBtn {
+  padding: var(--s1) var(--s4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted);
+  border-radius: calc(var(--radius) - 2px);
+  transition: background-color 120ms, color 120ms;
+}
+
+.sideBtnActive {
+  background: var(--surface);
+  color: var(--body-strong);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Body map ─────────────────────────────── */
+
+.bodyWrap {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto var(--s4);
+  max-width: 320px;
+}
+
+.bodyPlaceholder {
+  width: 240px;
+  height: 400px;
+  background: var(--surface-soft);
+  border-radius: var(--radius);
+}
+
+/* ── Legend ─────────────────────────────── */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  margin-bottom: var(--s2);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.disclaimer {
+  font-size: var(--text-xs);
+  color: var(--muted-soft);
+  margin: 0 0 var(--s5);
+  font-style: italic;
+}
+
+/* ── Muscle list ─────────────────────────── */
+
+.sectionTitle {
+  font-size: var(--text-base);
+  font-weight: 700;
+  margin: 0 0 var(--s3);
+}
+
+.muscleList {
+  margin-bottom: var(--s5);
+}
+
+.muscleGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.muscleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s2) var(--s4);
+  border-bottom: 1px solid var(--hairline-soft);
+  min-height: 44px;
+}
+
+.muscleRow:last-child {
+  border-bottom: 0;
+}
+
+.muscleDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.muscleName {
+  flex: 1;
+  font-size: var(--text-base);
+  color: var(--body-strong);
+}
+
+.muscleStatus {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* ── Profile section ─────────────────────── */
+
+.profileSection {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.profileNote {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.fieldRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: var(--touch);
+  flex-wrap: wrap;
+}
+
+.fieldLabel {
+  flex: 1;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--body-strong);
+}
+
+.unitsToggle {
+  display: flex;
+  background: var(--surface-soft);
+  border-radius: calc(var(--radius) - 2px);
+  padding: 2px;
+  gap: 2px;
+}
+
+.unitBtn {
+  padding: var(--s1) var(--s3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted);
+  border-radius: calc(var(--radius) - 4px);
+  transition: background-color 100ms, color 100ms;
+}
+
+.unitBtnActive {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.fieldInput {
+  width: 100px;
+  font-size: var(--text-base);
+  font-variant-numeric: tabular-nums;
+  padding: var(--s2) var(--s3);
+  background: var(--surface-soft);
+  border: 1.5px solid var(--hairline);
+  border-radius: var(--radius);
+  text-align: right;
+  color: var(--body-strong);
+}
+
+.fieldInput:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+/* ── Gender / sex toggle ─────────────────────── */
+
+.genderToggle {
+  display: flex;
+  background: var(--surface-soft);
+  border-radius: calc(var(--radius) - 2px);
+  padding: 2px;
+  gap: 2px;
+}
+
+.genderBtn {
+  padding: var(--s1) var(--s3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted);
+  border-radius: calc(var(--radius) - 4px);
+  transition: background-color 100ms, color 100ms;
+  white-space: nowrap;
+}
+
+.genderBtnActive {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Profile setup overlay ───────────────────── */
+
+.setupOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s4);
+  backdrop-filter: blur(2px);
+}
+
+.setupCard {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: var(--s5);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.setupTitle {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: 0;
+}
+
+.setupDesc {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.setupSave {
+  width: 100%;
+  min-height: var(--touch-primary, 52px);
+  font-size: var(--text-md);
+  font-weight: 650;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: var(--radius);
+  transition: background-color 120ms, opacity 120ms;
+  margin-top: var(--s2);
+}
+
+.setupSave:hover {
+  background: var(--accent-active);
+}
+
+.setupSave:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
