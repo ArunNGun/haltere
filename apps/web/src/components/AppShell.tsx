@@ -7,7 +7,7 @@ import { UpdatePrompt } from './UpdatePrompt';
 /** Hides app-only chrome (theme picker, update prompt) on public surfaces like /landing. */
 export function AppShell() {
   const pathname = usePathname();
-  if (pathname === '/landing') return null;
+  if (pathname.startsWith('/landing')) return null;
   return (
     <>
       <ThemePicker />
