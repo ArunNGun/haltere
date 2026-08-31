@@ -4,7 +4,7 @@ import { HaltereLogo } from '@/components/HaltereLogo';
 import styles from './landing.module.css';
 
 export const metadata: Metadata = {
-  title: 'Haltere — train with a budget, not a counter',
+  title: 'Haltere: train with a budget, not a counter',
   description:
     'An open-source, local-first strength and hypertrophy app. Allocates your effort instead of accumulating it. No account, no server, everything stays on your device.',
 };

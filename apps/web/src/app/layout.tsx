@@ -9,6 +9,10 @@ export const metadata: Metadata = {
   description: 'A training engine that allocates your effort instead of accumulating it.',
   manifest: '/manifest.json',
   appleWebApp: { capable: true, title: 'Haltere', statusBarStyle: 'default' },
+  icons: {
+    icon: '/icon.svg',
+    apple: '/icon.svg',
+  },
 };
 
 export const viewport: Viewport = {
